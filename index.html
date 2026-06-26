@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Всеобщая Вѣдомость — Газета объявлений</title>
+  <style>
+    /* ==========================================
+       1. БАЗОВЫЕ НАСТРОЙКИ СТРАНИЦЫ И ТЕКСТУРА
+       ========================================== */
+    body {
+      background-color: #f6f3ea; /* цвет старой бумаги */
+      color: #111;
+      font-family: "Times New Roman", Times, serif;
+      margin: 0;
+      padding: 10px;
+    }
+
+    .newspaper-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      background-color: #fdfbf7;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+
+    /* ==========================================
+       2. ГАЗЕТНАЯ ШАПКА (ГОЛОВКА)
+       ========================================== */
+    .newspaper-header {
+      text-align: center;
+      border-bottom: 5px double #111;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+    }
+
+    .header-top-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 1px solid #111;
+      padding-bottom: 5px;
+      margin-bottom: 15px;
+    }
+
+    .header-title {
+      font-family: "Georgia", serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin: 0;
+      line-height: 1;
+    }
+
+    .header-bottom-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.95rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      border-top: 4px solid #111;
+      border-bottom: 1px solid #111;
+      padding: 6px 0;
+      margin-top: 15px;
+    }
+    
+    .header-motto { 
+      font-style: italic; 
+      font-size: 0.85rem; 
+    }
+
+    /* ==========================================
+       3. КОНТОРА ПРИЕМА ОБЪЯВЛЕНИЙ (ФОРМА И ЦЕНА)
+       ========================================== */
+    .ad-office {
+      margin-bottom: 25px;
+      border: 3px double #111;
+      padding: 15px;
+      background-color: #f5f1e6;
+    }
+
+    .office-title {
+      font-family: "Georgia", serif;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      text-align: center;
+      margin: 0 0 15px 0;
+      letter-spacing: 1px;
+    }
+
+    .office-form {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .office-form {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+      .form-group-full {
+        grid-column: span 3;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      padding: 6px;
+      border: 1px solid #333;
+      background: #fff;
+      font-family: "Times New Roman", serif;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+
+    .form-textarea {
+      resize: vertical;
+      height: 60px;
+    }
+
+    /* Блок калькулятора стоимости публикации */
+    .price-calculator {
+      grid-column: span 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border: 1px dashed #999;
+      background-color: #fffdec;
+      padding: 10px;
+      font-family: "Georgia", serif;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .price-calculator {
+        grid-column: span 2;
+        flex-direction: row;
+        justify-content: space-around;
+      }
+    }
+
+    .price-display {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #8b0000;
+      margin-top: 5px;
+    }
+    @media (min-width: 768px) { .price-display { margin-top: 0; } }
+
+    .btn-submit {
+      background: #111;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      font-family: "Georgia", serif;
+      text-transform: uppercase;
+      cursor: pointer;
+      letter-spacing: 1px;
+      height: 100%;
+      box-sizing: border-box;
+    }
+    .btn-submit:hover { background: #333; }
+
+    /* ==========================================
+       4. ПАНЕЛЬ НАВИГАЦИИ И РУБРИКАТОР
+       ========================================== */
+    .newspaper-nav-panel {
+      margin-bottom: 25px;
+      border: 1px dashed #333;
+      padding: 15px;
+      background-color: #f9f6ed;
+    }
+
+    .rubric-filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 15px;
+      padding-bottom: 12px;
+      border-bottom: 1px dotted #999;
+    }
+
+    .btn-rubric {
+      background: none;
+      border: none;
+      font-family: "Georgia", serif;
+      font-size: 1rem;
+      font-style: italic;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 4px 10px;
+      color: #333;
+    }
+
+    .btn-rubric.active {
+      border: 1px solid #111;
+      font-weight: bold;
+      font-style: normal;
+      background-color: #fff;
+    }
+
+    .search-wrapper {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      max-width: 400px;
+      padding: 6px 12px;
+      font-family: "Times New Roman", serif;
+      font-size: 1rem;
+      border: 1px solid #111;
+    }
+
+    .ad-block.filtered-out { display: none !important; }
+
+    /* ==========================================
+       5. СЕТКА ОБЪЯВЛЕНИЙ (CSS GRID Layout)
+       ========================================== */
+    .advertising-grid {
+      display: grid;
+      grid-template-columns: 1fr; 
+      gap: 15px; 
+    }
+
+    .ad-block {
+      border: 1px solid #222;
+      padding: 15px;
+      background: #fff;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .ad-tag {
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 5px;
+    }
+
+    .ad-block h3 {
+      font-family: "Georgia", serif;
+      margin: 5px 0 10px 0;
+      text-transform: uppercase;
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+
+    .ad-block p {
+      margin: 0 0 15px 0;
+      font-size: 0.95rem;
+      line-height: 1.35;
+      text-align: justify;
+    }
+
+    .ad-controls {
+      margin-top: auto;
+      display: flex;
+      gap: 10px;
+      border-top: 1px dotted #ccc;
+      padding-top: 8px;
+    }
+
+    .btn-marker {
+      background: none;
+      border: 1px dashed #666;
+      font-family: "Times New Roman", serif;
+      font-size: 0.8rem;
+      cursor: pointer;
+      padding: 3px 8px;
+      text-transform: uppercase;
+    }
+    .btn-marker:hover { background: #eee; }
+
+    /* ==========================================
+       6. ЭФФЕКТЫ ПОМЕТОК (ОБВЕСТИ / ВЫЧЕРКНУТЬ)
+       ========================================== */
+    /* Имитация неровного красного карандаша вокруг блока */
+    .ad-block.marked-circle::before {
+      content: ""; 
+      position: absolute;
+      top: -5px; left: -5px; right: -5px; bottom: -5px;
+      border: 3px solid rgba(200, 30, 30, 0.7);
+      border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+      pointer-events: none; 
+      transform: rotate(-0.5deg);
+    }
+
+    /* Имитация небрежной чернильной линии поверх текста */
+    .ad-block.marked-strike { opacity: 0.4; }
+    .ad-block.marked-strike::after {
+      content: ""; 
+      position: absolute; 
+      top: 50%; left: 5px; right: 5px; height: 4px;
+      background: rgba(30, 30, 150, 0.6); 
+      transform: translateY(-50%) rotate(1.5deg); 
+      pointer-events: none;
+    }
+    .ad-block.marked-strike p, .ad-block.marked-strike h3 { text-decoration: line-through; }
+
+    /* ==========================================
+       7. МОДИФИКАТОРЫ СЕТКИ И АДАПТИВНОСТЬ
+       ========================================== */
+    .ad-main { border: 4px double #000; text-align: center; background-color: #fffdec; }
+    .ad-main h3 { font-size: 1.8rem; }
+    .ad-wide { grid-column: span 2; }
+    .ad-tall { grid-row: span 2; }
+
+    /* Планшетная верстка */
+    @media (min-width: 600px) {
+      .advertising-grid { grid-template-columns: repeat(2, 1fr); }
+      .ad-main { grid-column: span 2; }
+    }
+
+    /* Полноценный 4-колоночный десктопный макет */
+    @media (min-width: 900px) {
+      .advertising-grid { grid-template-columns: repeat(4, 1fr); grid-auto-flow: dense; }
+      .ad-main { grid-column: span 3; grid-row: span 2; }
+      .ad-wide { grid-column: span 2; }
+      .ad-tall { grid-row: span 2; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="newspaper-wrapper">
+
+  <!-- ГОЛОВКА ГАЗЕТЫ -->
+  <header class="newspaper-header">
+    <div class="header-top-meta">
+      <div>Годъ изданiя первый</div>
+      <div>Телефонъ № 4-12</div>
+    </div>
+    <h1 class="header-title">Всеобщая Вѣдомость</h1>
+    <div class="header-bottom-meta">
+      <div>№ 42</div>
+      <div class="header-motto">«Единственная газета исключительно полезныхъ извѣстiй»</div>
+      <div>Цѣна 5 коп.</div>
+    </div>
+  </header>
+
+  <!-- КОНТОРА ПРИЕМА ОБЪЯВЛЕНИЙ -->
+  <section class="ad-office">
+    <h2 class="office-title">Приемная контора редакцiи</h2>
+    <form class="office-form" id="creationForm">
+      <div class="form-group">
+        <label for="formTitle">Заголовокъ (макс. 80 зн.):</label>
+        <input type="text" id="formTitle" class="form-input" maxlength="80" required placeholder="Напр: Продаю велосипедъ">
+      </div>
+      <div class="form-group">
+        <label for="formRubric">Рубрика:</label>
+        <select id="formRubric" class="form-select">
+          <option value="auto">Экипажи</option>
+          <option value="goods">Товары</option>
+          <option value="services">Услуги</option>
+          <option value="property">Недвижимость</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="formSize">Размѣръ блока:</label>
+        <select id="formSize" class="form-select">
+          <option value="normal" data-fee="0">Обычный кубикъ (безъ наценки)</option>
+          <option value="wide" data-fee="50">Широкiй (+50 коп. за площадь)</option>
+          <option value="tall" data-fee="70">Высокiй (+70 коп. за площадь)</option>
+        </select>
+      </div>
+      <div class="form-group form-group-full">
+        <label for="formText">Текстъ объявленiя (макс. 400 зн.):</label>
+        <textarea id="formText" class="form-textarea" maxlength="400" required placeholder="Опишите товаръ или услугу со старинными ятями (ъ, i)..."></textarea>
+      </div>
+      
+      <!-- ПАНЕЛЬ АВТОМАТИЧЕСКОГО ПОДСЧЕТА СТОИМОСТИ -->
+      <div class="price-calculator">
+        <div>
+          <span>Учетъ знаковъ: </span>
+          <span id="charCount">0</span>
+          <span> изъ 400 симв.</span><br>
+          <span>(по 2 коп./знакъ)</span>
+        </div>
+        <div class="price-display">
+          Итого къ оплате: <span id="totalPrice">0.00</span> руб.
+        </div>
+      </div>
+
+      <div class="form-group form-group-full">
+        <button type="submit" class="btn-submit">Напечатать въ номерѣ</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- НАВИГАЦИЯ И РУБРИКИ -->
+  <div class="newspaper-nav-panel">
+    <div class="rubric-filters" id="rubricContainer">
+      <button class="btn-rubric active" data-rubric="all">Всѣ объявленiя</button>
+      <button class="btn-rubric" data-rubric="auto">Экипажи</button>
+      <button class="btn-rubric" data-rubric="goods">Товары</button>
+      <button class="btn-rubric" data-rubric="services">Услуги</button>
+      <button class="btn-rubric" data-rubric="property">Недвижимость</button>
+      <button class="btn-rubric" data-rubric="marked">★ Замѣченное</button>
+    </div>
+    <div class="search-wrapper">
+      <input type="text" id="newspaperSearch" class="search-input" placeholder="Поискъ по словамъ...">
+    </div>
+  </div>
+
+  <!-- СЕТКА ОБЪЯВЛЕНИЙ -->
+  <main class="advertising-grid" id="adGrid">
+    <!-- Объявления генерируются динамически через JavaScript -->
+  </main>
+
+</div>
+
+<script>
+  // ==========================================
+  // ДЕМОНСТРАЦИОННАЯ БАЗА ОБЪЯВЛЕНИЙ
+  // ==========================================
+  const defaultAds = [
+    { 
+      id: "ad-001", rubric: "auto", size: "main", tag: "Автомобили", 
+      title: "Экипажи «Прогрессъ»", 
+      text: "Послѣднее слово техники! Экипажи снабжены бензиновыми двигателями, бесшумнымъ ходомъ. Доступны въ гаражахъ Товарищества." 
+    },
+    { 
+      id: "ad-002", rubric: "goods", size: "normal", tag: "Товары", 
+      title: "Дрова сухiе березовые", 
+      text: "Березовые и сосновые, колотые. Доставка въ любой районъ города въ день заказа. Справки у привратника." 
+    },
+    { 
+      id: "ad-003", rubric: "services", size: "tall", tag: "Услуги", 
+      title: "Частный Повѣренный", 
+      text: "Вѣденiе коммерческихъ дѣлъ, защита въ судѣ, составленiе прошенiй. Приемъ ежедневно съ 10 до 4 часовъ дня." 
+    },
+    { 
+      id: "ad-004", rubric: "goods", size: "wide", tag: "Товары", 
+      title: "Чай Киргизскiй", 
+      text: "Торговый домъ братьевъ Савельевыхъ предлагаетъ изысканные сорта чая собственного импорта. Склады у вокзала." 
+    },
+    { 
+      id: "ad-005", rubric: "property", size: "normal", tag: "Недвижимость", 
+      title: "Сдается Флигель", 
+      text: "Четыре комнаты, съ мебелью, водопроводомъ и небольшимъ садомъ. Обращаться ко швейцару дома №14 по Ямской." 
+    }
+  ];
+
+  // ==========================================
+  // DOM-ЭЛЕМЕНТЫ
+  // ==========================================
+  const searchInput = document.getElementById('newspaperSearch');
+  const rubricContainer = document.getElementById('rubricContainer');
+  const adGrid = document.getElementById('adGrid');
+  const creationForm = document.getElementById('creationForm');
+  const formText = document.getElementById('formText');
+  const formSize = document.getElementById('formSize');
+  const charCountSpan = document.getElementById('charCount');
+  const totalPriceSpan = document.getElementById('totalPrice');
+
+  let currentRubric = 'all';
+  let searchQuery = '';
+
+  // Загрузка объявлений из localStorage или использование дефолтных
+  let adsData = JSON.parse(localStorage.getItem('newspaper_ads_list')) || defaultAds;
+
+  // Словарь для преобразования кода рубрики в название
+  const rubricNames = { 
+    auto: "Экипажи", goods: "Товары", services: "Услуги", property: "Недвижимость" 
+  };
+
+  // ==========================================
+  // 1. ДИНАМИЧЕСКИЙ РАСЧЕТ СТОИМОСТИ
+  // ==========================================
+  function calculatePrice() {
+    const textLength = formText.value.length;
+    const selectedOption = formSize.options[formSize.selectedIndex];
+    const sizeFeeKopecks = parseInt(selectedOption.getAttribute('data-fee'), 10);
+    // Формула: (длина текста * 2 коп) + наценка за размер блока (в копейках)
+    const totalKopecks = (textLength * 2) + sizeFeeKopecks;
+    const totalRubles = totalKopecks / 100;
+    
+    charCountSpan.textContent = textLength;
+    totalPriceSpan.textContent = totalRubles.toFixed(2);
+  }
+
+  formText.addEventListener('input', calculatePrice);
+  formSize.addEventListener('change', calculatePrice);
+
+  // ==========================================
+  // 2. СБОРКА И ВЫВОД КАРТОЧЕК В СЕТКУ
+  // ==========================================
+  function renderAds() {
+    adGrid.innerHTML = '';
+    adsData.forEach(ad => {
+      const block = document.createElement('div');
+      block.className = 'ad-block';
+      block.id = ad.id;
+      block.setAttribute('data-rubric', ad.rubric);
+      
+      // Применяем классы размера
+      if (ad.size === 'main') block.classList.add('ad-main');
+      if (ad.size === 'wide') block.classList.add('ad-wide');
+      if (ad.size === 'tall') block.classList.add('ad-tall');
+
+      // Восстанавливаем карандашные пометки из localStorage
+      const savedState = localStorage.getItem(`mark-${ad.id}`);
+      if (savedState === 'circle') block.classList.add('marked-circle');
+      if (savedState === 'strike') block.classList.add('marked-strike');
+
+      block.innerHTML = `
+        <span class="ad-tag">${ad.tag}</span>
+        <h3>${ad.title}</h3>
+        <p>${ad.text}</p>
+        <div class="ad-controls">
+          <button class="btn-marker toggle-circle">Обвести</button>
+          <button class="btn-marker toggle-strike">Вычеркнуть</button>
+        </div>
+      `;
+      adGrid.appendChild(block);
+    });
+    
+    applyFilters(); // применяем текущие фильтры после перерисовки
+  }
+
+  // ==========================================
+  // 3. СИСТЕМА УМНОЙ ФИЛЬТРАЦИИ (РУБРИКА + ПОИСК)
+  // ==========================================
+  function applyFilters() {
+    const blocks = document.querySelectorAll('.ad-block');
+    blocks.forEach(block => {
+      const blockRubric = block.getAttribute('data-rubric');
+      const isCircle = block.classList.contains('marked-circle');
+      
+      const title = block.querySelector('h3').textContent.toLowerCase();
+      const text = block.querySelector('p').textContent.toLowerCase();
+      const tag = block.querySelector('.ad-tag').textContent.toLowerCase();
+      
+      const matchesSearch = 
+        title.includes(searchQuery) || 
+        text.includes(searchQuery) || 
+        tag.includes(searchQuery);
+      
+      let matchesRubric = false;
+      if (currentRubric === 'all') matchesRubric = true;
+      else if (currentRubric === 'marked' && isCircle) matchesRubric = true;
+      else if (currentRubric === blockRubric) matchesRubric = true;
+      
+      if (matchesSearch && matchesRubric) {
+        block.classList.remove('filtered-out');
+      } else {
+        block.classList.add('filtered-out');
+      }
+    });
+  }
+
+  // ==========================================
+  // 4. ДОБАВЛЕНИЕ НОВОГО ОБЪЯВЛЕНИЯ (ФОРМА)
+  // ==========================================
+  creationForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    const title = document.getElementById('formTitle').value.trim();
+    const rubric = document.getElementById('formRubric').value;
+    const size = document.getElementById('formSize').value;
+    const text = formText.value.trim();
+    
+    if (!title || !text) return;
+    
+    const newAd = {
+      id: `ad-${Date.now()}`,
+      rubric: rubric,
+      size: size,
+      tag: rubricNames[rubric],
+      title: title,
+      text: text
+    };
+    
+    // Добавляем в начало массива (новые сверху)
+    adsData.unshift(newAd);
+    localStorage.setItem('newspaper_ads_list', JSON.stringify(adsData));
+    
+    creationForm.reset();
+    calculatePrice(); // сбрасываем счетчик
+    renderAds();
+  });
+
+  // ==========================================
+  // 5. ОБРАБОТКА КАРАНДАШНЫХ МЕХАНИК (ОБВЕСТИ / ВЫЧЕРКНУТЬ)
+  // ==========================================
+  adGrid.addEventListener('click', (e) => {
+    const button = e.target;
+    if (!button.classList.contains('btn-marker')) return;
+    
+    const adBlock = button.closest('.ad-block');
+    const storageKey = `mark-${adBlock.id}`;
+    
+    if (button.classList.contains('toggle-circle')) {
+      if (adBlock.classList.contains('marked-circle')) {
+        adBlock.classList.remove('marked-circle');
+        localStorage.removeItem(storageKey);
+      } else {
+        adBlock.classList.remove('marked-strike');
+        adBlock.classList.add('marked-circle');
+        localStorage.setItem(storageKey, 'circle');
+      }
+    }
+    
+    if (button.classList.contains('toggle-strike')) {
+      if (adBlock.classList.contains('marked-strike')) {
+        adBlock.classList.remove('marked-strike');
+        localStorage.removeItem(storageKey);
+      } else {
+        adBlock.classList.remove('marked-circle');
+        adBlock.classList.add('marked-strike');
+        localStorage.setItem(storageKey, 'strike');
+      }
+    }
+    
+    // Если активна вкладка "Замеченное", перефильтровываем
+    if (currentRubric === 'marked') applyFilters();
+  });
+
+  // ==========================================
+  // 6. ОБРАБОТЧИКИ ДЛЯ РУБРИКАТОРА И ПОИСКА
+  // ==========================================
+  searchInput.addEventListener('input', (e) => {
+    searchQuery = e.target.value.toLowerCase();
+    applyFilters();
+  });
+
+  rubricContainer.addEventListener('click', (e) => {
+    if (!e.target.classList.contains('btn-rubric')) return;
+    
+    document.querySelectorAll('.btn-rubric').forEach(b => b.classList.remove('active'));
+    e.target.classList.add('active');
+    currentRubric = e.target.getAttribute('data-rubric');
+    applyFilters();
+  });
+
+  // ==========================================
+  // ЗАПУСК ПРИЛОЖЕНИЯ
+  // ==========================================
+  renderAds();
+</script>
+
+</body>
+</html>
